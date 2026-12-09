@@ -1,0 +1,26 @@
+CHECKPOINT 24 - BUILD FILTER CORRECTION
+
+Base: K40_MKS_TFT35_CHECKPOINT_23_K40_CLEAN_BASE
+
+Changes in this checkpoint:
+1. Replaced deprecated `src_filter` with `build_src_filter`.
+2. Set the initial source filter to `-<*>` because `src_dir = .` makes the
+   project root the source root.
+3. Updated configure-build.py to append only entries explicitly listed in
+   source-files.txt, validate that the manifest is non-empty, and fail early
+   if any manifest entry is missing.
+4. The legacy Wi-Fi implementation remains archived under
+   K40_Integration/WiFi/LegacySource but is not in source-files.txt, so it is
+   excluded from the firmware build.
+
+Audit at packaging time:
+- source-files.txt entries: 113
+- missing manifest entries: 0
+- additional C/C++ source files found under K40_Integration but not in the
+  manifest: 17 (all excluded by the allow-list filter, including all 7
+  Wi-Fi LegacySource implementation files)
+
+IMPORTANT VALIDATION LIMIT:
+PlatformIO is not installed in the packaging environment. This checkpoint
+has not been compiled here. A clean PlatformIO build and a hardware boot test
+are still required before declaring CP24 verified.

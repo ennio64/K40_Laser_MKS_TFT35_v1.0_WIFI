@@ -1,0 +1,29 @@
+#ifndef UI_STRINGS_H
+#define UI_STRINGS_H
+
+#include "k40_mks_compat.h"
+
+typedef enum
+{
+    UI_TEXT_BACKGROUND = -1,
+    UI_TEXT_SETTINGS = 0,
+    UI_TEXT_BACK,
+    UI_TEXT_TOUCHSCREEN_ADJUST,
+    UI_TEXT_SCREEN_INFO,
+    UI_TEXT_ADJUST_TITLE,
+    UI_TEXT_ADJUST_INFO,
+    UI_TEXT_ADJUST_OK,
+    UI_TEXT_ADJUST_FAILED,
+    UI_TEXT_DIAGNOSTICS,
+    UI_TEXT_COMMUNICATION,
+    UI_TEXT_MEMORY_INFO,
+    UI_TEXT_DEVELOPMENT_OPTIONS,
+    UI_TEXT_JOG_DIRECTIONS,
+    UI_TEXT_SD_SERIAL_LOG,
+    UI_TEXT_COUNT
+} UI_TEXT_ID;
+
+const u8 *uiText(UI_TEXT_ID id);
+u16 uiStringLength(const u8 *text);
+
+#endif
